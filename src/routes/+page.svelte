@@ -13,12 +13,14 @@
     function addNumber() {
         // numbers[numbers.length] = numbers.length + 1;
         numbers.push(numbers.length + 1);
+        // console.log($state.snapshot(numbers));
     }
+
+    $inspect(numbers).with(console.trace);
 
     function increment() {
         count += 1;
     }
-    // Basic Svelte / Reactivity / Inspecting state
 </script>
 
 <p>{numbers.join(" + ")} = {total}</p>
