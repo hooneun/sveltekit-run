@@ -3,6 +3,7 @@
 
     // let numbers = [1, 2, 3, 4];
     let numbers = $state([1, 2, 3, 4]);
+    let total = $derived(numbers.reduce((t, n) => t + n, 0));
     let name = "Svelte";
     let src = "/tutorial/image.git";
     let string = `this string contains some <strong>HTML!!!</strong>`;
@@ -17,11 +18,10 @@
     function increment() {
         count += 1;
     }
-
-    // Basic Svelte / Introduction / Derived state
+    // Basic Svelte / Reactivity / Inspecting state
 </script>
 
-<p>{numbers.join(" + ")} = ...</p>
+<p>{numbers.join(" + ")} = {total}</p>
 
 <button onclick={addNumber}> Add a number </button>
 
